@@ -1,0 +1,305 @@
+
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { ShoppingCart, Star, ArrowRight, Package } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+export default function StoreSection() {
+  const [showCart, setShowCart] = useState(false);
+  const [showCatalog, setShowCatalog] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const products = [
+    {
+      id: 1,
+      name: "Cue the Chaos - Starter Pack",
+      price: "$49.99",
+      originalPrice: "$59.99",
+      image: "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?q=80&w=2070&auto=format&fit=crop",
+      badge: "Bestseller",
+      rating: 4.9,
+      reviews: 247,
+      description: "Complete card game set with premium tournament cards"
+    },
+    {
+      id: 2,
+      name: "LumiQ Rack - Professional",
+      price: "$899.00",
+      image: "https://images.unsplash.com/photo-1555072956-7758afb20e8f?q=80&w=2070&auto=format&fit=crop",
+      badge: "Pre-order",
+      rating: 5.0,
+      reviews: 89,
+      description: "Premium LED cue rack with smart lighting technology"
+    },
+    {
+      id: 3,
+      name: "Qvolution Cue Set",
+      price: "$299.99",
+      image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop",
+      badge: "Limited",
+      rating: 4.8,
+      reviews: 156,
+      description: "Professional cue sticks designed for Qvolution gameplay"
+    }
+  ];
+
+  const handleAddToCart = (product) => {
+    setSelectedProduct(product);
+    setShowCart(true);
+  };
+
+  return (
+    <>
+      <section id="store" className="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-6">
+          
+          {/* Header */}
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-gray-200 text-gray-700 border-gray-300 px-4 py-2">
+              Premium Products
+            </Badge>
+            <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
+              Qvolution <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Store</span>
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mb-8"></div>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Premium products crafted with precision. 3D renders, lifestyle photography, and detailed specifications for every item.
+            </p>
+          </div>
+
+          {/* Products Grid */}
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {products.map((product) => (
+              <Card key={product.id} className="group overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105">
+                
+                {/* Product Image */}
+                <div className="relative h-64 overflow-hidden">
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
+                    style={{ backgroundImage: `url(${product.image})` }}
+                  />
+                  
+                  {/* Badge */}
+                  <div className="absolute top-4 left-4">
+                    <Badge 
+                      className={`${
+                        product.badge === 'Bestseller' ? 'bg-green-500 text-white' :
+                        product.badge === 'Pre-order' ? 'bg-blue-500 text-white' :
+                        'bg-orange-500 text-white'
+                      }`}
+                    >
+                      {product.badge}
+                    </Badge>
+                  </div>
+
+                  {/* Quick Actions */}
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Button 
+                      size="icon" 
+                      variant="secondary" 
+                      className="rounded-full shadow-lg"
+                      onClick={() => handleAddToCart(product)}
+                    >
+                      <ShoppingCart className="w-4 h-4" />
+                    </Button>
+                  </div>
+
+                  {/* Overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+
+                {/* Product Info */}
+                <CardContent className="p-6">
+                  {/* Rating */}
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star 
+                          key={i} 
+                          className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} 
+                        />
+                      ))}
+                    </div>
+                    <span className="text-sm text-gray-600">
+                      {product.rating} ({product.reviews})
+                    </span>
+                  </div>
+
+                  {/* Product Name */}
+                  <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                    {product.name}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-gray-600 text-sm mb-4">
+                    {product.description}
+                  </p>
+
+                  {/* Price */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-bold text-gray-900">
+                        {product.price}
+                      </span>
+                      {product.originalPrice && (
+                        <span className="text-sm text-gray-400 line-through">
+                          {product.originalPrice}
+                        </span>
+                      )}
+                    </div>
+                    {product.badge === 'Pre-order' && (
+                      <div className="flex items-center gap-1 text-blue-600">
+                        <Package className="w-4 h-4" />
+                        <span className="text-sm font-medium">Ships Q2 2025</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* CTA Buttons */}
+                  <div className="flex gap-2">
+                    <Button 
+                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg"
+                      onClick={() => handleAddToCart(product)}
+                    >
+                      <ShoppingCart className="w-4 h-4 mr-2" />
+                      {product.badge === 'Pre-order' ? 'Pre-order' : 'Add to Cart'}
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      className="rounded-lg hover:bg-gray-100"
+                      onClick={() => handleAddToCart(product)}
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Featured Section */}
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                  What's in the Box?
+                </h3>
+                <p className="text-gray-600 mb-6">
+                  Every Qvolution product comes with premium packaging, detailed instructions, and exclusive bonuses designed to enhance your pool experience.
+                </p>
+                <ul className="space-y-3 text-gray-700">
+                  <li className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span>Premium product with quality guarantee</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span>Detailed setup and gameplay instructions</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span>Access to exclusive online community</span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                    <span>One-year warranty and support</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="relative h-64 rounded-xl overflow-hidden">
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop')`
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-16">
+            <Button 
+              size="lg" 
+              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg"
+              onClick={() => setShowCatalog(true)}
+            >
+              View Full Catalog
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Add to Cart Modal */}
+      <Dialog open={showCart} onOpenChange={setShowCart}>
+        <DialogContent className="max-w-md bg-white text-gray-900">
+          <DialogHeader>
+            <DialogTitle className="text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              {selectedProduct?.badge === 'Pre-order' ? 'Pre-order Item' : 'Add to Cart'}
+            </DialogTitle>
+          </DialogHeader>
+          {selectedProduct && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                  <img src={selectedProduct.image} alt={selectedProduct.name} className="object-cover w-full h-full"/>
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold">{selectedProduct.name}</h3>
+                  <p className="text-2xl font-bold text-gray-900">{selectedProduct.price}</p>
+                </div>
+              </div>
+              <p className="text-gray-600">{selectedProduct.description}</p>
+              <Button 
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+                onClick={() => setShowCart(false)}
+              >
+                {selectedProduct.badge === 'Pre-order' ? 'Confirm Pre-order' : 'Add to Cart'}
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Catalog Modal */}
+      <Dialog open={showCatalog} onOpenChange={setShowCatalog}>
+        <DialogContent className="max-w-2xl bg-white text-gray-900">
+          <DialogHeader>
+            <DialogTitle className="text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              Full Product Catalog
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-600">
+              Explore our complete collection of premium billiards products and accessories.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              {products.map((product) => (
+                <div key={product.id} className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <h3 className="font-semibold">{product.name}</h3>
+                  <p className="text-sm text-gray-600">{product.price}</p>
+                  <Badge className="mt-2">{product.badge}</Badge>
+                </div>
+              ))}
+            </div>
+            <Button 
+              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
+              onClick={() => setShowCatalog(false)}
+            >
+              Browse Full Store
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

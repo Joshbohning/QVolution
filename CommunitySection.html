@@ -1,0 +1,283 @@
+
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Users, Star, Play, Heart, MessageCircle, Share } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+export default function CommunitySection() {
+  const [showCommunity, setShowCommunity] = useState(false);
+  const [showSocial, setShowSocial] = useState(false);
+  const [showTournament, setShowTournament] = useState(false);
+
+  const communityPosts = [
+    {
+      id: 1,
+      username: "@poolpro_mike",
+      content: "Just tried Cue the Chaos at the local tournament. Game changer! 🎱",
+      image: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?q=80&w=2071&auto=format&fit=crop",
+      likes: 47,
+      comments: 12
+    },
+    {
+      id: 2,
+      username: "@rackcity_hall",
+      content: "Our LumiQ Racks arrived! The lighting is incredible ✨",
+      image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop",
+      likes: 89,
+      comments: 23
+    },
+    {
+      id: 3,
+      username: "@sarah_shots",
+      content: "Training with the AI beta preview. My accuracy improved 15% in just one week! 📈",
+      image: "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?q=80&w=2070&auto=format&fit=crop",
+      likes: 134,
+      comments: 31
+    }
+  ];
+
+  return (
+    <>
+      <section id="community" className="py-24 bg-gradient-to-b from-gray-900 to-black">
+        <div className="max-w-7xl mx-auto px-6">
+          
+          {/* Header */}
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-cyan-500/10 text-cyan-400 border-cyan-400/30 px-4 py-2">
+              Join the Movement
+            </Badge>
+            <h2 className="text-5xl md:text-6xl font-bold mb-6 text-white">
+              The <span className="gradient-text">Qvolution</span> Community
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mb-8"></div>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Join thousands of players who are revolutionizing the game. Share your victories, learn from pros, and be part of the pool evolution.
+            </p>
+          </div>
+
+          {/* Stats */}
+          <div className="grid md:grid-cols-4 gap-8 mb-16">
+            <div className="text-center">
+              <div className="text-4xl font-bold gradient-text mb-2">2.1K</div>
+              <div className="text-gray-400">Active Players</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold gradient-text mb-2">89</div>
+              <div className="text-gray-400">Pool Halls</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold gradient-text mb-2">312</div>
+              <div className="text-gray-400">Tournaments</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold gradient-text mb-2">15K</div>
+              <div className="text-gray-400">Games Played</div>
+            </div>
+          </div>
+
+          {/* Community Gallery */}
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {communityPosts.map((post, index) => (
+              <Card key={post.id} className="bg-gray-800 border-gray-700 overflow-hidden hover:border-cyan-400/30 transition-all duration-300 transform hover:scale-105">
+                <div className="relative h-48 overflow-hidden">
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: `url(${post.image})` }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent" />
+                  
+                  {/* Play button for video posts */}
+                  {index === 1 && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-12 h-12 bg-cyan-500/80 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <Play className="w-5 h-5 text-white ml-0.5" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+                
+                <CardContent className="p-6 text-white">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-semibold text-cyan-400">{post.username}</span>
+                    <Badge variant="secondary" className="text-xs">
+                      {index === 0 ? '2h' : index === 1 ? '5h' : '1d'}
+                    </Badge>
+                  </div>
+                  
+                  <p className="text-gray-300 mb-4">{post.content}</p>
+                  
+                  <div className="flex items-center justify-between text-gray-400">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1">
+                        <Heart className="w-4 h-4" />
+                        <span className="text-sm">{post.likes}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MessageCircle className="w-4 h-4" />
+                        <span className="text-sm">{post.comments}</span>
+                      </div>
+                    </div>
+                    <Share className="w-4 h-4 hover:text-cyan-400 cursor-pointer transition-colors" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Tournament Spotlight */}
+          <div className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-2xl p-8 mb-16 border border-cyan-400/20">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  Monthly Tournament Series
+                </h3>
+                <p className="text-gray-300 mb-6">
+                  Compete with players worldwide in our monthly Cue the Chaos tournaments. Win prizes, earn rankings, and showcase your skills.
+                </p>
+                <div className="flex items-center gap-4 text-sm text-gray-400 mb-6">
+                  <div className="flex items-center gap-2">
+                    <Users className="w-4 h-4" />
+                    <span>156 players registered</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Star className="w-4 h-4" />
+                    <span>$2,500 prize pool</span>
+                  </div>
+                </div>
+                <Button 
+                  className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-full px-8"
+                  onClick={() => setShowTournament(true)}
+                >
+                  Register Now
+                </Button>
+              </div>
+              <div className="relative h-64 rounded-xl overflow-hidden">
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2070&auto=format&fit=crop')`
+                  }}
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="text-2xl font-bold mb-2">Next Tournament</div>
+                    <div className="text-cyan-400">December 15, 2024</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center">
+            <h3 className="text-3xl font-bold text-white mb-6">
+              Become Part of the Qvolution
+            </h3>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                size="lg" 
+                className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-full"
+                onClick={() => setShowCommunity(true)}
+              >
+                Join Community
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="px-8 py-4 border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black rounded-full"
+                onClick={() => setShowSocial(true)}
+              >
+                Follow on Social
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tournament Registration Modal */}
+      <Dialog open={showTournament} onOpenChange={setShowTournament}>
+        <DialogContent className="max-w-md bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl gradient-text">Tournament Registration</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-lg p-4 border border-cyan-400/20">
+              <h3 className="font-semibold text-cyan-400 mb-2">December Tournament</h3>
+              <p className="text-sm text-gray-300 mb-2">Monthly Cue the Chaos Championship</p>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-400">Prize Pool:</span>
+                <span className="text-yellow-400 font-semibold">$2,500</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-400">Players:</span>
+                <span className="text-green-400 font-semibold">156/200</span>
+              </div>
+            </div>
+            <Button 
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+              onClick={() => setShowTournament(false)}
+            >
+              Register for Tournament
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Community Modal */}
+      <Dialog open={showCommunity} onOpenChange={setShowCommunity}>
+        <DialogContent className="max-w-md bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl gradient-text">Join Our Community</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-300">Connect with players worldwide and be part of the pool revolution.</p>
+            <div className="space-y-3">
+              <Button className="w-full bg-discord-purple hover:bg-discord-purple/90 text-white">
+                Join Discord Server
+              </Button>
+              <Button className="w-full bg-gray-700 hover:bg-gray-600 text-white">
+                Join Reddit Community
+              </Button>
+              <Button className="w-full bg-gray-700 hover:bg-gray-600 text-white">
+                Facebook Group
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Social Media Modal */}
+      <Dialog open={showSocial} onOpenChange={setShowSocial}>
+        <DialogContent className="max-w-md bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl gradient-text">Follow Us</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-300">Stay updated with the latest news, tournaments, and product releases.</p>
+            <div className="grid grid-cols-2 gap-3">
+              <Button className="bg-pink-600 hover:bg-pink-700 text-white">
+                Instagram
+              </Button>
+              <Button className="bg-blue-500 hover:bg-blue-600 text-white">
+                Twitter
+              </Button>
+              <Button className="bg-blue-700 hover:bg-blue-800 text-white">
+                Facebook
+              </Button>
+              <Button className="bg-red-600 hover:bg-red-700 text-white">
+                YouTube
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

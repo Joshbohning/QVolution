@@ -1,0 +1,197 @@
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Star, Users, Zap } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+export default function CueTheChaosSection() {
+  const [showLearnMore, setShowLearnMore] = useState(false);
+  const [showKickstarter, setShowKickstarter] = useState(false);
+
+  return (
+    <>
+      <section id="products" className="py-24 pool-felt">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            
+            {/* Left: Actual Product Image */}
+            <div className="relative">
+              <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+                {/* Real product image */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/5151dd6c8_1FC29D4C-2DD5-4B76-B9F6-F8C3C8900BA6.png')`
+                  }}
+                />
+                
+                {/* Subtle overlay to enhance text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                
+                {/* Product highlight overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-blue-500/10" />
+              </div>
+
+              {/* Decorative glow */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 blur-xl -z-10 transform scale-110"></div>
+              
+              {/* Floating product badges */}
+              <div className="absolute -top-4 -right-4 bg-black/80 backdrop-blur-sm rounded-xl p-3 border border-cyan-400/30">
+                <div className="text-xs font-semibold text-cyan-400">Premium Quality</div>
+                <div className="text-xs text-gray-300">Tournament Cards</div>
+              </div>
+              
+              <div className="absolute -bottom-4 -left-4 bg-black/80 backdrop-blur-sm rounded-xl p-3 border border-blue-400/30">
+                <div className="text-xs font-semibold text-blue-400">Strategic Gameplay</div>
+                <div className="text-xs text-gray-300">Infinite Possibilities</div>
+              </div>
+            </div>
+
+            {/* Right: Content */}
+            <div className="space-y-8">
+              <div>
+                <Badge className="mb-4 bg-cyan-500/10 text-cyan-400 border-cyan-400/30">
+                  Tournament Ready
+                </Badge>
+                <h2 className="text-5xl md:text-6xl font-bold mb-6 text-white">
+                  Cue the <span className="gradient-text">Chaos</span>
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mb-8"></div>
+              </div>
+
+              <p className="text-xl text-gray-200 leading-relaxed">
+                A tournament-style card game that changes pool forever.
+              </p>
+
+              <p className="text-lg text-gray-300 leading-relaxed">
+                Strategic gameplay meets billiards tradition. Each card introduces new rules, challenges, and opportunities that transform every match into a unique battle of skill and wit.
+              </p>
+
+              {/* Features */}
+              <div className="grid grid-cols-2 gap-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                    <Users className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">2-8 Players</div>
+                    <div className="text-sm text-gray-400">Perfect for tournaments</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                    <Zap className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">Dynamic Rules</div>
+                    <div className="text-sm text-gray-400">Every game is unique</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                    <Star className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">Premium Quality</div>
+                    <div className="text-sm text-gray-400">Tournament-grade cards</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                    <ArrowRight className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-white">Easy Setup</div>
+                    <div className="text-sm text-gray-400">5-minute learning curve</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-8">
+                <Button 
+                  size="lg"
+                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white rounded-full transition-all duration-300 transform hover:scale-105"
+                  onClick={() => setShowLearnMore(true)}
+                >
+                  Learn More
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+                
+                <Button 
+                  size="lg"
+                  variant="outline"
+                  className="px-8 py-4 border-2 border-white text-white hover:bg-white hover:text-green-800 rounded-full transition-all duration-300"
+                  onClick={() => setShowKickstarter(true)}
+                >
+                  Kickstarter Soon
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Learn More Modal */}
+      <Dialog open={showLearnMore} onOpenChange={setShowLearnMore}>
+        <DialogContent className="max-w-2xl bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl gradient-text">Cue the Chaos - Game Rules</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-300">
+              Cue the Chaos transforms traditional pool into a strategic card game experience. Each player draws cards that modify the rules of play, creating unique challenges and opportunities.
+            </p>
+            <div className="space-y-3">
+              <h4 className="font-semibold text-cyan-400">Basic Rules:</h4>
+              <ul className="space-y-2 text-gray-300 text-sm">
+                <li>• Players take turns drawing cards before each shot</li>
+                <li>• Cards can modify table rules, shot requirements, or scoring</li>
+                <li>• Strategy cards allow defensive plays and power-ups</li>
+                <li>• Tournament rules ensure fair competitive play</li>
+              </ul>
+            </div>
+            <Button 
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+              onClick={() => setShowLearnMore(false)}
+            >
+              Got It!
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Kickstarter Modal */}
+      <Dialog open={showKickstarter} onOpenChange={setShowKickstarter}>
+        <DialogContent className="max-w-md bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-xl gradient-text">Kickstarter Launch</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 text-center">
+            <p className="text-gray-300">
+              We're launching on Kickstarter in Q1 2025! Be the first to know when we go live.
+            </p>
+            <div className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-lg p-4 border border-cyan-400/20">
+              <div className="text-2xl font-bold gradient-text mb-2">Early Bird Special</div>
+              <div className="text-sm text-gray-400">First 100 backers get 25% off</div>
+            </div>
+            <Button 
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+              onClick={() => setShowKickstarter(false)}
+            >
+              Notify Me!
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

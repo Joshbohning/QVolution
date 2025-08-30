@@ -1,0 +1,124 @@
+
+import React, { useEffect, useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { 
+  ChevronDown, 
+  Play, 
+  Star, 
+  Users, 
+  Zap, 
+  Camera, 
+  ShoppingCart,
+  ArrowRight,
+  Mail,
+  Instagram,
+  Twitter,
+  Facebook,
+  Youtube
+} from "lucide-react";
+
+import Logo from "../components/qvolution/Logo"; // Added this import
+import HeroSection from "../components/qvolution/HeroSection";
+import AboutSection from "../components/qvolution/AboutSection";
+import CueTheChaosSection from "../components/qvolution/CueTheChaosSection";
+import LumiQRackSection from "../components/qvolution/LumiQRackSection";
+import QvolutionAISection from "../components/qvolution/QvolutionAISection";
+import CommunitySection from "../components/qvolution/CommunitySection";
+import StoreSection from "../components/qvolution/StoreSection";
+import RoadmapSection from "../components/qvolution/RoadmapSection";
+import FooterSection from "../components/qvolution/FooterSection";
+
+export default function Home() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <style>
+        {`
+          :root {
+            --pool-green: #1a4d3a;
+            --pool-green-light: #2d6349;
+            --neon-cyan: #00d4ff;
+            --neon-blue: #0066ff;
+            --neon-purple: #8a2be2;
+          }
+          
+          .gradient-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          }
+          
+          .neon-glow {
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan), 0 0 60px var(--neon-cyan);
+          }
+          
+          .pool-felt {
+            background: linear-gradient(135deg, var(--pool-green) 0%, var(--pool-green-light) 100%);
+          }
+
+          .scroll-smooth {
+            scroll-behavior: smooth;
+          }
+
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+          }
+
+          .float {
+            animation: float 3s ease-in-out infinite;
+          }
+
+          @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px var(--neon-cyan); }
+            50% { box-shadow: 0 0 40px var(--neon-cyan), 0 0 60px var(--neon-cyan); }
+          }
+
+          .glow-pulse {
+            animation: glow-pulse 2s ease-in-out infinite;
+          }
+        `}
+      </style>
+
+      {/* Hero Section */}
+      <HeroSection /> {/* Removed scrollToSection prop */}
+
+      {/* About Section */}
+      <AboutSection />
+
+      {/* Product Sections */}
+      <CueTheChaosSection />
+      <LumiQRackSection />
+      <QvolutionAISection />
+
+      {/* Community Section */}
+      <CommunitySection />
+
+      {/* Store Section */}
+      <StoreSection />
+
+      {/* Roadmap Section */}
+      <RoadmapSection />
+
+      {/* Footer Section */}
+      <FooterSection />
+    </div>
+  );
+}

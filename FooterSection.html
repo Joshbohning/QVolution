@@ -1,0 +1,207 @@
+
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Instagram, Twitter, Facebook, Youtube, Mail, ArrowRight, CheckCircle } from 'lucide-react';
+import Logo from './Logo';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+export default function FooterSection() {
+  const [email, setEmail] = useState('');
+  const [showSubscribeSuccess, setShowSubscribeSuccess] = useState(false);
+  const [showSocialLinks, setShowSocialLinks] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (email) {
+      setShowSubscribeSuccess(true);
+      setEmail('');
+      setTimeout(() => setShowSubscribeSuccess(false), 3000); // Hide success message after 3 seconds
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <footer className="bg-black text-white py-16 border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-6">
+          
+          {/* Main Footer Content */}
+          <div className="grid lg:grid-cols-4 gap-12 mb-12">
+            
+            {/* Brand Section */}
+            <div className="lg:col-span-2">
+              <div className="mb-6 cursor-pointer" onClick={scrollToTop}>
+                <Logo />
+                <p className="text-gray-400 max-w-md mt-4">
+                  The Evolution of Pool Starts Here. Revolutionary products that combine technology, design, and billiards culture.
+                </p>
+              </div>
+
+              {/* Newsletter Signup */}
+              <div className="mb-8">
+                <h4 className="text-lg font-semibold mb-4">Join the Revolution</h4>
+                <form onSubmit={handleSubscribe} className="flex gap-3 max-w-md">
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 focus:border-cyan-400"
+                    required
+                  />
+                  <Button 
+                    type="submit"
+                    className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-6"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </form>
+                <p className="text-xs text-gray-500 mt-2">
+                  Get updates on new products, tournaments, and exclusive offers.
+                </p>
+              </div>
+
+              {/* Social Links */}
+              <div>
+                <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
+                <div className="flex gap-4">
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="text-gray-400 hover:text-cyan-400 hover:bg-cyan-400/10"
+                    onClick={() => setShowSocialLinks(true)} // Open social links dialog
+                  >
+                    <Instagram className="w-5 h-5" />
+                  </Button>
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="text-gray-400 hover:text-blue-400 hover:bg-blue-400/10"
+                    onClick={() => setShowSocialLinks(true)} // Open social links dialog
+                  >
+                    <Twitter className="w-5 h-5" />
+                  </Button>
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="text-gray-400 hover:text-blue-600 hover:bg-blue-600/10"
+                    onClick={() => setShowSocialLinks(true)} // Open social links dialog
+                  >
+                    <Facebook className="w-5 h-5" />
+                  </Button>
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="text-gray-400 hover:text-red-500 hover:bg-red-500/10"
+                    onClick={() => setShowSocialLinks(true)} // Open social links dialog
+                  >
+                    <Youtube className="w-5 h-5" />
+                  </Button>
+                  <Button 
+                    size="icon" 
+                    variant="ghost" 
+                    className="text-gray-400 hover:text-green-500 hover:bg-green-500/10"
+                    onClick={() => setShowSocialLinks(true)} // Open social links dialog
+                  >
+                    <Mail className="w-5 h-5" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Products Links */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Products</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Cue the Chaos</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">LumiQ Rack</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Qvolution AI</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Accessories</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Gift Cards</a></li>
+              </ul>
+            </div>
+
+            {/* Company Links */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Company</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Community</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Tournaments</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Support</a></li>
+                <li><a href="#" className="hover:text-cyan-400 transition-colors">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="border-t border-gray-800 pt-8">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              
+              {/* Copyright */}
+              <div className="text-gray-500 text-sm">
+                © 2024 Qvolution. All rights reserved. The evolution of pool starts here.
+              </div>
+
+              {/* Legal Links */}
+              <div className="flex gap-6 text-sm text-gray-500">
+                <a href="#" className="hover:text-gray-300 transition-colors">Privacy Policy</a>
+                <a href="#" className="hover:text-gray-300 transition-colors">Terms of Service</a>
+                <a href="#" className="hover:text-gray-300 transition-colors">Cookie Policy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Newsletter Success Message */}
+        {showSubscribeSuccess && (
+          <div className="fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded-lg shadow-lg flex items-center gap-2 z-50">
+            <CheckCircle className="w-5 h-5" />
+            <span>Successfully subscribed to newsletter!</span>
+          </div>
+        )}
+      </footer>
+
+      {/* Social Links Modal */}
+      <Dialog open={showSocialLinks} onOpenChange={setShowSocialLinks}>
+        <DialogContent className="max-w-md bg-gray-900 text-white border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl gradient-text">Follow Qvolution</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-gray-300">
+              Stay connected and be part of the pool revolution across all platforms.
+            </p>
+            <div className="space-y-3">
+              <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white justify-start">
+                <Instagram className="w-4 h-4 mr-3" />
+                @qvolution_pool
+              </Button>
+              <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white justify-start">
+                <Twitter className="w-4 h-4 mr-3" />
+                @qvolution
+              </Button>
+              <Button className="w-full bg-blue-700 hover:bg-blue-800 text-white justify-start">
+                <Facebook className="w-4 h-4 mr-3" />
+                Qvolution Pool
+              </Button>
+              <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-start">
+                <Youtube className="w-4 h-4 mr-3" />
+                Qvolution Channel
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

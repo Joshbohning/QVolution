@@ -1,0 +1,38 @@
+import React from 'react';
+
+export default function Logo({ className = '', textClassName = '' }) {
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <svg
+        width="48"
+        height="48"
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-10 h-10 md:w-12 md:h-12"
+      >
+        <defs>
+          <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style={{ stopColor: 'var(--neon-cyan)', stopOpacity: 1 }} />
+            <stop offset="100%" style={{ stopColor: 'var(--neon-blue)', stopOpacity: 1 }} />
+          </linearGradient>
+        </defs>
+        <path
+          d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z"
+          stroke="url(#logo-gradient)"
+          strokeWidth="3"
+        />
+        <path
+          d="M24 34C29.5228 34 34 29.5228 34 24C34 18.4772 29.5228 14 24 14C18.4772 14 14 18.4772 14 24C14 29.5228 18.4772 34 24 34Z"
+          stroke="url(#logo-gradient)"
+          strokeWidth="2.5"
+          strokeOpacity="0.6"
+        />
+        <path d="M30 30L36 36" stroke="url(#logo-gradient)" strokeWidth="3" />
+      </svg>
+      <span className={`text-4xl md:text-5xl font-black tracking-tighter ${textClassName}`}>
+        QVOLUTION
+      </span>
+    </div>
+  );
+}
